@@ -33,6 +33,10 @@ export interface Biographies {
   name_zh?: string;
   /** @wixFieldType text */
   name_en?: string;
+  /** @wixFieldType multi_reference */
+  concerts_biographies?: Concerts[];
+  /** @wixFieldType multi_reference */
+  events_biographies?: Events[];
 }
 
 
@@ -56,6 +60,10 @@ export interface ConcertEventSeries {
   descriptionEn?: string;
   /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
   seriesImage?: string;
+  /** @wixFieldType multi_reference */
+  concerts_series?: Concerts[];
+  /** @wixFieldType multi_reference */
+  events_series?: Events[];
 }
 
 
@@ -129,14 +137,6 @@ export interface Concerts {
   remark_zh?: any;
   /** @wixFieldType rich_text */
   remark_en?: any;
-  /** @wixFieldType reference */
-  biographies?: Biographies;
-  /** @wixFieldType reference */
-  contributors?: Contributors;
-  /** @wixFieldType reference */
-  mentions?: Mentions;
-  /** @wixFieldType reference */
-  series?: ConcertEventSeries;
   /** @wixFieldType rich_text */
   concessionDiscount_zh?: any;
   /** @wixFieldType rich_text */
@@ -145,12 +145,20 @@ export interface Concerts {
   enquiry_zh?: any;
   /** @wixFieldType rich_text */
   enquiry_en?: any;
-  /** @wixFieldType reference */
-  relations?: Relationships;
   /** @wixFieldType rich_text */
   boxOfficeRemark_zh?: any;
   /** @wixFieldType rich_text */
   boxOfficeRemark_en?: any;
+  /** @wixFieldType multi_reference */
+  contributors?: Contributors[];
+  /** @wixFieldType multi_reference */
+  series?: ConcertEventSeries[];
+  /** @wixFieldType multi_reference */
+  relations?: Relationships[];
+  /** @wixFieldType multi_reference */
+  biographies?: Biographies[];
+  /** @wixFieldType multi_reference */
+  mentions?: Mentions[];
 }
 
 
@@ -172,6 +180,12 @@ export interface Contributors {
   namesZh?: string;
   /** @wixFieldType text */
   namesEn?: string;
+  /** @wixFieldType multi_reference */
+  concerts_contributors?: Concerts[];
+  /** @wixFieldType multi_reference */
+  events_contributors?: Events[];
+  /** @wixFieldType multi_reference */
+  recordings_contributors?: Recordings[];
 }
 
 
@@ -275,16 +289,16 @@ export interface Events {
   remark_zh?: any;
   /** @wixFieldType rich_text */
   remark_en?: any;
-  /** @wixFieldType reference */
-  series?: ConcertEventSeries;
-  /** @wixFieldType reference */
-  biographies?: Biographies;
-  /** @wixFieldType reference */
-  contributors?: Contributors;
-  /** @wixFieldType reference */
-  mentions?: Mentions;
-  /** @wixFieldType reference */
-  relations?: Relationships;
+  /** @wixFieldType multi_reference */
+  contributors?: Contributors[];
+  /** @wixFieldType multi_reference */
+  biographies?: Biographies[];
+  /** @wixFieldType multi_reference */
+  series?: ConcertEventSeries[];
+  /** @wixFieldType multi_reference */
+  relations?: Relationships[];
+  /** @wixFieldType multi_reference */
+  mentions?: Mentions[];
 }
 
 
@@ -383,6 +397,12 @@ export interface Mentions {
   text?: string;
   /** @wixFieldType text */
   recordings_mentions?: string;
+  /** @wixFieldType multi_reference */
+  concerts_mentions?: Concerts[];
+  /** @wixFieldType multi_reference */
+  events_mentions?: Events[];
+  /** @wixFieldType multi_reference */
+  recordings_mentions_1?: Recordings[];
 }
 
 
@@ -458,6 +478,12 @@ export interface Recordings {
   youtubeUrl?: string;
   /** @wixFieldType url */
   kkBoxUrl?: string;
+  /** @wixFieldType multi_reference */
+  contributors?: Contributors[];
+  /** @wixFieldType multi_reference */
+  relations?: Relationships[];
+  /** @wixFieldType multi_reference */
+  mentions?: Mentions[];
 }
 
 
@@ -500,6 +526,12 @@ export interface Relationships {
   childTitleZh?: string;
   /** @wixFieldType text */
   childTitleEn?: string;
+  /** @wixFieldType multi_reference */
+  concerts_relations?: Concerts[];
+  /** @wixFieldType multi_reference */
+  events_relations?: Events[];
+  /** @wixFieldType multi_reference */
+  recordings_relations?: Recordings[];
 }
 
 

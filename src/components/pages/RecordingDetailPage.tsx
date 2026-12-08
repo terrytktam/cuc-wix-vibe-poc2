@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Image } from '@/components/ui/image';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
-import { ExternalLink, Users, MessageSquare, Disc3, Package } from 'lucide-react';
+import { ExternalLink, Users, MessageSquare, Disc3, Package, Link as LinkIcon } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { BaseCrudService } from '@/integrations';
@@ -29,7 +29,7 @@ export default function RecordingDetailPage() {
   const loadRecording = async () => {
     try {
       const data = await BaseCrudService.getById<Recordings>('recordings', id!, {
-        multiRef: ['contributors', 'mentions']
+        multiRef: ['contributors', 'mentions', 'relations']
       });
       setRecording(data);
       
@@ -330,6 +330,35 @@ export default function RecordingDetailPage() {
                                   </a>
                                 )}
                               </div>
+                            </div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {/* Relations Section */}
+                    {recording.relations && recording.relations.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.5 }}
+                        className="border border-muted-grey p-6 mt-6"
+                      >
+                        <div className="flex items-center gap-3 mb-4">
+                          <LinkIcon size={20} className="text-primary" />
+                          <h3 className="font-heading text-2xl text-primary">
+                            {language === 'en' ? 'Related Recordings' : '相關錄音'}
+                          </h3>
+                        </div>
+                        <div className="space-y-3">
+                          {recording.relations.map((relation) => (
+                            <div key={relation._id} className="pb-3 border-b border-muted-grey last:border-b-0">
+                              <p className="text-base font-medium">
+                                {language === 'en' ? relation.masterTitleEn : relation.masterTitleZh || relation.masterTitleEn}
+                              </p>
+                              <p className="text-sm text-foreground opacity-75">
+                                {language === 'en' ? 'Related to' : '相關於'}: {language === 'en' ? relation.childTitleEn : relation.childTitleZh || relation.childTitleEn}
+                              </p>
                             </div>
                           ))}
                         </div>

@@ -30,7 +30,7 @@ export default function ConcertDetailPage() {
       const foundConcert = result.items.find(c => c.code === code);
       if (foundConcert) {
         const data = await BaseCrudService.getById<Concerts>('concerts', foundConcert._id, {
-          multiRef: ['contributors', 'mentions', 'biographies', 'relations']
+          multiRef: ['contributors', 'mentions', 'biographies', 'relations', 'series']
         });
         setConcert(data);
       }
@@ -360,6 +360,37 @@ export default function ConcertDetailPage() {
                               <p className="text-base text-foreground opacity-75">
                                 {language === 'en' ? 'Related to' : '相關於'}: {language === 'en' ? relation.childTitleEn : relation.childTitleZh || relation.childTitleEn}
                               </p>
+                            </div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {/* Series Section */}
+                    {concert.series && concert.series.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.7 }}
+                        className="border border-muted-grey p-8"
+                      >
+                        <div className="flex items-center gap-3 mb-6">
+                          <LinkIcon size={24} className="text-primary" />
+                          <h2 className="font-heading text-3xl text-primary">
+                            {language === 'en' ? 'Concert Series' : '音樂會系列'}
+                          </h2>
+                        </div>
+                        <div className="space-y-4">
+                          {concert.series.map((s) => (
+                            <div key={s._id} className="pb-4 border-b border-muted-grey last:border-b-0">
+                              <p className="text-lg font-medium">
+                                {language === 'en' ? s.nameEn : s.nameZh || s.nameEn}
+                              </p>
+                              {(language === 'en' ? s.descriptionEn : s.descriptionZh || s.descriptionEn) && (
+                                <p className="text-base text-foreground opacity-75 mt-1">
+                                  {language === 'en' ? s.descriptionEn : s.descriptionZh || s.descriptionEn}
+                                </p>
+                              )}
                             </div>
                           ))}
                         </div>
