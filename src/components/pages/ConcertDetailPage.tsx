@@ -32,9 +32,6 @@ export default function ConcertDetailPage() {
         const data = await BaseCrudService.getById<Concerts>('concerts', foundConcert._id, {
           multiRef: ['contributors', 'mentions', 'biographies', 'relations', 'series']
         });
-        console.log('Concert loaded:', data);
-        console.log('Biographies data:', data?.biographies);
-        console.log('Biographies length:', data?.biographies?.length);
         setConcert(data);
       }
     } catch (error) {

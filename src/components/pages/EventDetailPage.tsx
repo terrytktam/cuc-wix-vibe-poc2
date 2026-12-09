@@ -32,9 +32,6 @@ export default function EventDetailPage() {
         const data = await BaseCrudService.getById<Events>('events', foundEvent._id, {
           multiRef: ['contributors', 'mentions', 'biographies', 'relations', 'series']
         });
-        console.log('Event loaded:', data);
-        console.log('Biographies data:', data?.biographies);
-        console.log('Biographies length:', data?.biographies?.length);
         setEvent(data);
       }
     } catch (error) {
