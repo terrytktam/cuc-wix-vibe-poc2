@@ -23,16 +23,8 @@ export interface Biographies {
   descriptionEn?: string;
   /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
   portraitImage?: string;
-  /** @wixFieldType rich_text */
-  description_zh?: any;
-  /** @wixFieldType rich_text */
-  description_en?: any;
   /** @wixFieldType text */
   wixImage?: string;
-  /** @wixFieldType text */
-  name_zh?: string;
-  /** @wixFieldType text */
-  name_en?: string;
   /** @wixFieldType multi_reference */
   concerts_biographies?: Concerts[];
   /** @wixFieldType multi_reference */
@@ -49,21 +41,19 @@ export interface ConcertEventSeries {
   _createdDate?: Date;
   _updatedDate?: Date;
   /** @wixFieldType text */
-  title?: string;
-  /** @wixFieldType text */
   nameZh?: string;
   /** @wixFieldType text */
   nameEn?: string;
-  /** @wixFieldType text */
-  descriptionZh?: string;
-  /** @wixFieldType text */
-  descriptionEn?: string;
   /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
   seriesImage?: string;
   /** @wixFieldType multi_reference */
   concerts_series?: Concerts[];
   /** @wixFieldType multi_reference */
   events_series?: Events[];
+  /** @wixFieldType rich_content */
+  descriptionZh?: any;
+  /** @wixFieldType rich_content */
+  descriptionEn?: any;
 }
 
 

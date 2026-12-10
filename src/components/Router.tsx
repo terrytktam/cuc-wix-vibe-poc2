@@ -19,6 +19,7 @@ import RecordingsPage from '@/components/pages/RecordingsPage';
 import RecordingDetailPage from '@/components/pages/RecordingDetailPage';
 import SupportPage from '@/components/pages/SupportPage';
 import SponsorshipPage from '@/components/pages/SponsorshipPage';
+import SeriesDetailPage from '@/components/pages/SeriesDetailPage';
 import { useLanguageStore, getLanguageFromPath } from '@/lib/languageStore';
 import { useEffect } from 'react';
 
@@ -129,6 +130,10 @@ const router = createBrowserRouter([
           {
             path: "sponsorship",
             element: <SponsorshipPage />,
+          },
+          {
+            path: "series/:id",
+            element: <SeriesDetailPage />,
           },
         ],
       },
