@@ -7,7 +7,7 @@ import { Image } from '@/components/ui/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useLanguageStore } from '@/lib/languageStore';
-import { richTextParser } from '@/lib/richTextParser';
+import { parseRichText } from '@/lib/richTextParser';
 import moment from 'moment';
 
 export default function SeriesDetailPage() {
@@ -43,7 +43,7 @@ export default function SeriesDetailPage() {
 
   const getRichContentField = (zhValue: any, enValue: any): string => {
     const content = language === 'zh' ? zhValue : enValue;
-    return richTextParser(content);
+    return parseRichText(content);
   };
 
   if (isLoading) {
