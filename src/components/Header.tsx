@@ -56,6 +56,10 @@ export default function Header() {
       path: '/recordings'
     },
     {
+      label: language === 'en' ? 'Concert Series' : '音樂會系列',
+      path: '/series'
+    },
+    {
       label: language === 'en' ? 'Support Us' : '支持我們',
       path: '/support',
       children: [

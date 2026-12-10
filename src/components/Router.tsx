@@ -20,6 +20,7 @@ import RecordingDetailPage from '@/components/pages/RecordingDetailPage';
 import SupportPage from '@/components/pages/SupportPage';
 import SponsorshipPage from '@/components/pages/SponsorshipPage';
 import SeriesDetailPage from '@/components/pages/SeriesDetailPage';
+import SeriesSummaryPage from '@/components/pages/SeriesSummaryPage';
 import { useLanguageStore, getLanguageFromPath } from '@/lib/languageStore';
 import { useEffect } from 'react';
 
@@ -130,6 +131,10 @@ const router = createBrowserRouter([
           {
             path: "sponsorship",
             element: <SponsorshipPage />,
+          },
+          {
+            path: "series",
+            element: <SeriesSummaryPage />,
           },
           {
             path: "series/:id",
