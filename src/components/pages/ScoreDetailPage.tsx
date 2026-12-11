@@ -70,11 +70,8 @@ export default function ScoreDetailPage() {
                   transition={{ duration: 0.8 }}
                   className="relative aspect-[3/4] lg:sticky lg:top-32"
                 >
-                  <Image
-                    src={score.itemImage || 'https://static.wixstatic.com/media/c418c8_6c13cacb65714369b3603db060d37dca~mv2.png?originWidth=576&originHeight=768'}
-                    alt={score.itemName || 'Sheet Music'}
-                    className="w-full h-full object-cover"
-                  />
+                  <iframe style="width:550px;height:350px" src={score.previewUrl} seamless="seamless" scrolling="no" frameborder="0" allowtransparency="true" allowfullscreen="true" >
+                  </iframe>
                 </motion.div>
 
                 <motion.div
