@@ -97,7 +97,7 @@ export default function ConcertDetailPage() {
                     {concert.date && (
                       <div className="flex items-center gap-2 text-lg">
                         <Calendar size={20} className="text-primary" />
-                        <span>{new Date(concert.date).toLocaleDateString('en-US', { 
+                        <span>{new Date(concert.date).toLocaleDateString(language === 'en' ? 'en-US' : 'zh-TW', { 
                           year: 'numeric', 
                           month: 'long', 
                           day: 'numeric' 
@@ -309,7 +309,7 @@ export default function ConcertDetailPage() {
                                   </p>
                                   {mention.date && (
                                     <p className="text-sm text-foreground opacity-60 mt-1">
-                                      {new Date(mention.date).toLocaleDateString('en-US', { 
+                                      {new Date(mention.date).toLocaleDateString(language === 'en' ? 'en-US' : 'zh-TW', { 
                                         year: 'numeric', 
                                         month: 'long', 
                                         day: 'numeric' 

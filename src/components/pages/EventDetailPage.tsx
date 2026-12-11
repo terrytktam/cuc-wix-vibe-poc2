@@ -262,7 +262,7 @@ export default function EventDetailPage() {
                                   </p>
                                   {mention.date && (
                                     <p className="text-sm text-foreground opacity-60 mt-1">
-                                      {new Date(mention.date).toLocaleDateString('en-US', { 
+                                      {new Date(mention.date).toLocaleDateString(language === 'en' ? 'en-US' : 'zh-TW', { 
                                         year: 'numeric', 
                                         month: 'long', 
                                         day: 'numeric' 
