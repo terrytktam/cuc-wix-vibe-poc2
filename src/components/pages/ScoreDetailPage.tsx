@@ -70,8 +70,14 @@ export default function ScoreDetailPage() {
                   transition={{ duration: 0.8 }}
                   className="relative aspect-[3/4] lg:sticky lg:top-32"
                 >
-                  <iframe style="width:550px;height:350px" src={score.previewUrl} seamless="seamless" scrolling="no" frameborder="0" allowtransparency="true" allowfullscreen="true" >
-                  </iframe>
+                  <iframe
+                    style={{ width: '550px', height: '350px' }}
+                    src={score.previewUrl}
+                    scrolling="no"
+                    frameBorder="0"
+                    allowTransparency={true}
+                    allowFullScreen={true}
+                  />
                 </motion.div>
 
                 <motion.div

@@ -539,8 +539,6 @@ export interface SheetMusicCatalog {
   songReference?: string;
   /** @wixFieldType number */
   itemPrice?: number;
-  /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
-  itemImage?: string;
   /** @wixFieldType url */
   itemUrl?: string;
   /** @wixFieldType text */
@@ -663,10 +661,6 @@ export interface StaticDescriptions {
   titleZh?: string;
   /** @wixFieldType text */
   titleEn?: string;
-  /** @wixFieldType text */
-  descriptionZh?: string;
-  /** @wixFieldType text */
-  descriptionEn?: string;
   /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
   pageImage?: string;
   /** @wixFieldType rich_text */
