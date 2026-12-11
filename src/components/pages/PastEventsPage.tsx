@@ -111,7 +111,7 @@ export default function PastEventsPage() {
                         {date && (
                           <div className="flex items-center gap-2 text-base mb-2 text-foreground opacity-80">
                             <Calendar size={16} className="text-primary" />
-                            <span>{new Date(date).toLocaleDateString('en-US', { 
+                            <span>{new Date(date).toLocaleDateString(language === 'en' ? 'en-US' : 'zh-TW', { 
                               year: 'numeric', 
                               month: 'long', 
                               day: 'numeric' 
