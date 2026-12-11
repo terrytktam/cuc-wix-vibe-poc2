@@ -43,7 +43,11 @@ export default function PastEventsPage() {
   const allPast = [
     ...events.map(e => ({ ...e, type: 'event' as const })),
     ...concerts.map(c => ({ ...c, type: 'concert' as const }))
-  ];
+  ].sort((a, b) => {
+    const dateA = (a as Concerts).date ? new Date((a as Concerts).date).getTime() : -Infinity;
+    const dateB = (b as Concerts).date ? new Date((b as Concerts).date).getTime() : -Infinity;
+    return dateB - dateA; // Descending order
+  });
 
   return (
     <div className="min-h-screen bg-background text-foreground font-paragraph">

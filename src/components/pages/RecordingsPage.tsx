@@ -22,7 +22,13 @@ export default function RecordingsPage() {
   const loadRecordings = async () => {
     try {
       const { items } = await BaseCrudService.getAll<Recordings>('recordings');
-      setRecordings(items);
+      // Sort by release year in descending order
+      const sorted = items.sort((a, b) => {
+        const yearA = a.releaseYear ? parseInt(a.releaseYear) : 0;
+        const yearB = b.releaseYear ? parseInt(b.releaseYear) : 0;
+        return yearB - yearA; // Descending order
+      });
+      setRecordings(sorted);
     } catch (error) {
       console.error('Error loading recordings:', error);
     } finally {
