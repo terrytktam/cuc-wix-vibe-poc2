@@ -71,7 +71,7 @@ export default function ScoreDetailPage() {
                   className="relative aspect-[3/4] lg:sticky lg:top-32"
                 >
                   <iframe
-                    style={{ width: '550px', height: '350px' }}
+                    style={{ width: '500px', height: '700px' }}
                     src={score.previewUrl}
                     scrolling="no"
                     frameBorder="0"
