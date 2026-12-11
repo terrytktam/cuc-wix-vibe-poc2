@@ -635,6 +635,21 @@ export interface Songs {
 
 
 /**
+ * Collection ID: Speeches
+ * Interface for Speeches
+ */
+export interface Speeches {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType text */
+  code?: string;
+  /** @wixFieldType url */
+  url?: string;
+}
+
+
+/**
  * Collection ID: staticdescriptions
  * Interface for StaticDescriptions
  */

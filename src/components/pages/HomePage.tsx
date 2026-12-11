@@ -141,7 +141,7 @@ export default function HomePage() {
             className="flex flex-col sm:flex-row gap-8 justify-center items-center"
           >
             <Link
-              to="/upcoming-events"
+              to={buildLocalizedPath('/upcoming-events', language)}
               className="group relative px-10 py-4 overflow-hidden border border-primary bg-primary text-background transition-all duration-500 hover:bg-transparent hover:text-primary"
             >
               <span className="relative z-10 font-medium tracking-wide uppercase text-sm">
@@ -149,7 +149,7 @@ export default function HomePage() {
               </span>
             </Link>
             <Link
-              to="/about"
+              to={buildLocalizedPath('/about', language)}
               className="group relative px-10 py-4 overflow-hidden border border-foreground/30 text-foreground transition-all duration-500 hover:border-primary hover:text-primary"
             >
               <span className="relative z-10 font-medium tracking-wide uppercase text-sm">
@@ -336,7 +336,7 @@ export default function HomePage() {
             </p>
             
             <Link
-              to="/support"
+              to={buildLocalizedPath('/support', language)}
               className="inline-flex items-center justify-center gap-4 bg-primary text-background px-12 py-5 text-lg font-medium tracking-wide uppercase transition-all duration-500 hover:bg-white hover:scale-105"
             >
               <span>{language === 'en' ? 'Learn More' : '了解更多'}</span>
