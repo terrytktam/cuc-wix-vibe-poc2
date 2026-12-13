@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Image } from '@/components/ui/image';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
@@ -13,6 +13,7 @@ import { useSEO } from '@/hooks/useSEO';
 
 export default function ConcertDetailPage() {
   const { code } = useParams<{ code: string }>();
+  const navigate = useNavigate();
   const [concert, setConcert] = useState<Concerts | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { language } = useLanguageStore();
@@ -382,8 +383,12 @@ export default function ConcertDetailPage() {
                         </div>
                         <div className="space-y-4">
                           {concert.series.map((s) => (
-                            <div key={s._id} className="pb-4 border-b border-muted-grey last:border-b-0">
-                              <p className="text-lg font-medium">
+                            <div 
+                              key={s._id} 
+                              className="pb-4 border-b border-muted-grey last:border-b-0 cursor-pointer transition-all hover:opacity-80"
+                              onClick={() => navigate(`/${language}/series/${s._id}`)}
+                            >
+                              <p className="text-lg font-medium hover:text-primary transition-colors">
                                 {language === 'en' ? s.nameEn : s.nameZh || s.nameEn}
                               </p>
                               {(language === 'en' ? s.descriptionEn : s.descriptionZh || s.descriptionEn) && (
