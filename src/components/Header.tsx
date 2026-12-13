@@ -39,7 +39,8 @@ export default function Header() {
       path: '/upcoming-events',
       children: [
         { label: language === 'en' ? 'Upcoming Events' : '即將舉行', path: '/upcoming-events' },
-        { label: language === 'en' ? 'Past Events' : '過往活動', path: '/past-events' }
+        { label: language === 'en' ? 'Past Events' : '過往活動', path: '/past-events' },
+        { label: language === 'en' ? 'Concert Series' : '音樂會系列', path: '/series' }
       ]
     },
     {
@@ -54,10 +55,6 @@ export default function Header() {
     {
       label: language === 'en' ? 'Recordings' : '錄音',
       path: '/recordings'
-    },
-    {
-      label: language === 'en' ? 'Concert Series' : '音樂會系列',
-      path: '/series'
     },
     {
       label: language === 'en' ? 'Support Us' : '支持我們',
