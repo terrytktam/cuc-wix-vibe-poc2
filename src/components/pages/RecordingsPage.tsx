@@ -78,12 +78,12 @@ export default function RecordingsPage() {
                       <div className="relative aspect-square mb-4 overflow-hidden">
                         <Image
                           src={recording.itemImage || 'https://static.wixstatic.com/media/c418c8_06f60772399a489193a730c7da4dd1c0~mv2.png?originWidth=384&originHeight=384'}
-                          alt={recording.itemName || 'Recording'}
+                          alt={language === 'en' ? recording.titleEn || 'Recording' : recording.titleZh || 'Recording'}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
                       <h2 className="font-heading text-2xl mb-2 text-foreground group-hover:text-primary transition-colors duration-300">
-                        {recording.itemName}
+                        {language === 'en' ? recording.titleEn : recording.titleZh || recording.titleEn}
                       </h2>
                       {recording.releaseYear && (
                         <p className="text-sm text-foreground opacity-70">{recording.releaseYear}</p>

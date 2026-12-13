@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Image } from '@/components/ui/image';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
-import { ExternalLink, Users, MessageSquare, Disc3, Package, Link as LinkIcon } from 'lucide-react';
+import { ExternalLink, Users, MessageSquare, Disc3, Package, Link as LinkIcon, Music, Apple, Youtube } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { BaseCrudService } from '@/integrations';
@@ -81,7 +81,7 @@ export default function RecordingDetailPage() {
                 >
                   <Image
                     src={recording.itemImage || 'https://static.wixstatic.com/media/c418c8_26334df1817245e0a171458f233b1534~mv2.png?originWidth=576&originHeight=576'}
-                    alt={recording.itemName || 'Recording'}
+                    alt={language === 'en' ? recording.titleEn || 'Recording' : recording.titleZh || 'Recording'}
                     className="w-full h-full object-cover"
                   />
                 </motion.div>
@@ -92,7 +92,7 @@ export default function RecordingDetailPage() {
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
                   <h1 className="font-heading text-5xl md:text-6xl mb-6 text-foreground">
-                    {recording.itemName}
+                    {language === 'en' ? recording.titleEn : recording.titleZh || recording.titleEn}
                   </h1>
 
                   <div className="space-y-4 mb-8">
@@ -212,50 +212,54 @@ export default function RecordingDetailPage() {
                         <ExternalLink size={18} />
                       </a>
                     )}
-                    {recording.spotifyUrl && (
-                      <a
-                        href={recording.spotifyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 bg-transparent text-foreground border border-foreground px-6 py-3 text-lg transition-all duration-300 hover:bg-foreground hover:text-background w-full"
-                      >
-                        {language === 'en' ? 'Listen on Spotify' : '在 Spotify 上聆聽'}
-                        <ExternalLink size={18} />
-                      </a>
-                    )}
-                    {recording.appleMusicUrl && (
-                      <a
-                        href={recording.appleMusicUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 bg-transparent text-foreground border border-foreground px-6 py-3 text-lg transition-all duration-300 hover:bg-foreground hover:text-background w-full"
-                      >
-                        {language === 'en' ? 'Listen on Apple Music' : '在 Apple Music 上聆聽'}
-                        <ExternalLink size={18} />
-                      </a>
-                    )}
-                    {recording.youtubeUrl && (
-                      <a
-                        href={recording.youtubeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 bg-transparent text-foreground border border-foreground px-6 py-3 text-lg transition-all duration-300 hover:bg-foreground hover:text-background w-full"
-                      >
-                        {language === 'en' ? 'Watch on YouTube' : '在 YouTube 上觀看'}
-                        <ExternalLink size={18} />
-                      </a>
-                    )}
-                    {recording.kkBoxUrl && (
-                      <a
-                        href={recording.kkBoxUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 bg-transparent text-foreground border border-foreground px-6 py-3 text-lg transition-all duration-300 hover:bg-foreground hover:text-background w-full"
-                      >
-                        {language === 'en' ? 'Listen on KKBox' : '在 KKBox 上聆聽'}
-                        <ExternalLink size={18} />
-                      </a>
-                    )}
+                    
+                    {/* Streaming Platform Links */}
+                    <div className="flex gap-3 flex-wrap justify-center mt-6">
+                      {recording.spotifyUrl && (
+                        <a
+                          href={recording.spotifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#1DB954] text-white hover:bg-[#1ed760] transition-all duration-300 hover:scale-110"
+                          title={language === 'en' ? 'Listen on Spotify' : '在 Spotify 上聆聽'}
+                        >
+                          <Music size={24} />
+                        </a>
+                      )}
+                      {recording.appleMusicUrl && (
+                        <a
+                          href={recording.appleMusicUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#FA243C] text-white hover:bg-[#ff3a4d] transition-all duration-300 hover:scale-110"
+                          title={language === 'en' ? 'Listen on Apple Music' : '在 Apple Music 上聆聽'}
+                        >
+                          <Apple size={24} />
+                        </a>
+                      )}
+                      {recording.youtubeUrl && (
+                        <a
+                          href={recording.youtubeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#FF0000] text-white hover:bg-[#cc0000] transition-all duration-300 hover:scale-110"
+                          title={language === 'en' ? 'Watch on YouTube' : '在 YouTube 上觀看'}
+                        >
+                          <Youtube size={24} />
+                        </a>
+                      )}
+                      {recording.kkBoxUrl && (
+                        <a
+                          href={recording.kkBoxUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#FF6B00] text-white hover:bg-[#ff8533] transition-all duration-300 hover:scale-110"
+                          title={language === 'en' ? 'Listen on KKBox' : '在 KKBox 上聆聽'}
+                        >
+                          <Music size={24} />
+                        </a>
+                      )}
+                    </div>
 
                     {/* Contributors Section */}
                     {recording.contributors && recording.contributors.length > 0 && (

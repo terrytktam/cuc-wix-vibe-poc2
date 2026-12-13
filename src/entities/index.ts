@@ -408,8 +408,6 @@ export interface Recordings {
   mediumReference?: string;
   /** @wixFieldType text */
   recordTypeReference?: string;
-  /** @wixFieldType text */
-  itemName?: string;
   /** @wixFieldType number */
   itemPrice?: number;
   /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
@@ -474,6 +472,8 @@ export interface Recordings {
   relations?: Relationships[];
   /** @wixFieldType multi_reference */
   mentions?: Mentions[];
+  /** @wixFieldType text */
+  titleEn?: string;
 }
 
 
