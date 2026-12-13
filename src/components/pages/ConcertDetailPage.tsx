@@ -399,7 +399,8 @@ export default function ConcertDetailPage() {
                   </div>
 
                   <div className="space-y-8">
-                    {concert.ticketingUrl && (
+                    {/* Ticketing URL - visible only when concert is NOT held */}
+                    {!concert.held && concert.ticketingUrl && (
                       <a
                         href={concert.ticketingUrl}
                         target="_blank"
@@ -411,7 +412,21 @@ export default function ConcertDetailPage() {
                       </a>
                     )}
 
-                    {concert.youtubeUrl && (
+                    {/* House Programme URL - visible only when concert IS held */}
+                    {concert.held && concert.houseProgrammeUrl && (
+                      <a
+                        href={concert.houseProgrammeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-lg font-medium transition-all duration-300 hover:bg-opacity-90 w-full"
+                      >
+                        {language === 'en' ? 'House Programme' : '場刊'}
+                        <ExternalLink size={18} />
+                      </a>
+                    )}
+
+                    {/* YouTube URL - visible only when concert IS held */}
+                    {concert.held && concert.youtubeUrl && (
                       <a
                         href={concert.youtubeUrl}
                         target="_blank"
