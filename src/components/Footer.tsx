@@ -85,7 +85,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="pt-8 border-t border-muted-grey text-center">
-          <p className="text-sm opacity-80">
+          <p className="text-sm opacity-80 text-foreground">
             {copyrightText}
           </p>
         </div>

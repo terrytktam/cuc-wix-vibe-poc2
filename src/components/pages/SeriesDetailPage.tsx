@@ -180,13 +180,13 @@ export default function SeriesDetailPage() {
                           )}
                           <div className="space-y-2">
                             {itemDate && (
-                              <div className="flex items-center gap-2 text-sm font-paragraph text-muted-grey">
+                              <div className="flex items-center gap-2 text-sm font-paragraph text-foreground">
                                 <Calendar size={16} className="text-primary flex-shrink-0" />
                                 <span>{itemDate}</span>
                               </div>
                             )}
                             {itemVenue && (
-                              <div className="flex items-center gap-2 text-sm font-paragraph text-muted-grey">
+                              <div className="flex items-center gap-2 text-sm font-paragraph text-foreground">
                                 <MapPin size={16} className="text-primary flex-shrink-0" />
                                 <span>{itemVenue}</span>
                               </div>
