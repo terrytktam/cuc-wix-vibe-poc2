@@ -6,6 +6,7 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { Image } from '@/components/ui/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ReadingProgressBar from '@/components/ReadingProgressBar';
 import { useLanguageStore } from '@/lib/languageStore';
 import { parseRichText } from '@/lib/richTextParser';
 import { Calendar, MapPin } from 'lucide-react';
@@ -58,6 +59,7 @@ export default function SeriesDetailPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
+        <ReadingProgressBar />
         <Header />
         <main className="flex-1 flex items-center justify-center pt-32">
           <LoadingSpinner />
@@ -70,6 +72,7 @@ export default function SeriesDetailPage() {
   if (error || !series) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
+        <ReadingProgressBar />
         <Header />
         <main className="flex-1 flex items-center justify-center pt-32">
           <div className="text-center">
@@ -88,6 +91,7 @@ export default function SeriesDetailPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <ReadingProgressBar />
       <Header />
       <main className="flex-1">
         {/* Hero Section with Cover Image */}
@@ -174,7 +178,7 @@ export default function SeriesDetailPage() {
                         <div className="flex-1">
                           <h3 className="text-xl font-heading text-primary mb-2">{itemTitle}</h3>
                           {itemSubtitle && (
-                            <p className="text-sm font-paragraph text-secondary-foreground mb-3">
+                            <p className="text-sm font-paragraph text-foreground opacity-70 mb-3">
                               {itemSubtitle}
                             </p>
                           )}

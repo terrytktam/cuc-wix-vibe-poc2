@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Image } from '@/components/ui/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ReadingProgressBar from '@/components/ReadingProgressBar';
 import { BaseCrudService } from '@/integrations';
 import { ConcertEventSeries } from '@/entities';
 import { useLanguageStore, buildLocalizedPath } from '@/lib/languageStore';
@@ -36,6 +37,7 @@ export default function SeriesSummaryPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-paragraph">
+      <ReadingProgressBar />
       <Header />
       
       <main className="pt-32 pb-32">
