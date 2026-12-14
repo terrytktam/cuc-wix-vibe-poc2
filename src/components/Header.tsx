@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Facebook, Instagram, Youtube, ShoppingCart } from 'lucide-react';
+import { Menu, X, Facebook, Instagram, Youtube, Spotify, Music } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '@/integrations';
 import { useLanguageStore, buildLocalizedPath } from '@/lib/languageStore';
@@ -118,10 +118,10 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Social Media, Cart & Language Toggle */}
+          {/* Social Media & Language Toggle */}
           <div className="hidden lg:flex items-center gap-6">
             <a
-              href="https://facebook.com"
+              href="https://www.facebook.com/cuhkchorus/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-primary transition-colors duration-300"
@@ -130,7 +130,7 @@ export default function Header() {
               <Facebook size={20} />
             </a>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/cuchorus/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-primary transition-colors duration-300"
@@ -139,7 +139,7 @@ export default function Header() {
               <Instagram size={20} />
             </a>
             <a
-              href="https://youtube.com"
+              href="https://www.youtube.com/cuchorus"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-primary transition-colors duration-300"
@@ -147,18 +147,24 @@ export default function Header() {
             >
               <Youtube size={20} />
             </a>
-            <button
-              onClick={cartActions.toggleCart}
-              className="relative text-foreground hover:text-primary transition-colors duration-300"
-              aria-label="Shopping cart"
+            <a
+              href="https://open.spotify.com/artist/1RNaVsCnz0iroX12RgeX23?si=AWN3RTQARHuzC4p-9kUxiQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-primary transition-colors duration-300"
+              aria-label="Spotify"
             >
-              <ShoppingCart size={20} />
-              {itemCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs w-5 h-5 flex items-center justify-center rounded-full">
-                  {itemCount}
-                </span>
-              )}
-            </button>
+              <Spotify size={20} />
+            </a>
+            <a
+              href="https://music.apple.com/my/artist/the-chinese-university-of-hong-kong-chorus/1527716423"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-primary transition-colors duration-300"
+              aria-label="Music"
+            >
+              <Music size={20} />
+            </a>
             <button
               onClick={handleLanguageToggle}
               className="text-sm font-paragraph text-foreground hover:text-primary transition-colors duration-300 border border-muted-grey px-3 py-1"
