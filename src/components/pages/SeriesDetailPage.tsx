@@ -59,8 +59,8 @@ export default function SeriesDetailPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
-        <ReadingProgressBar />
         <Header />
+        <ReadingProgressBar />
         <main className="flex-1 flex items-center justify-center pt-32">
           <LoadingSpinner />
         </main>
@@ -91,8 +91,8 @@ export default function SeriesDetailPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <ReadingProgressBar />
       <Header />
+      <ReadingProgressBar />
       <main className="flex-1">
         {/* Hero Section with Cover Image */}
         {series.seriesImage && (
