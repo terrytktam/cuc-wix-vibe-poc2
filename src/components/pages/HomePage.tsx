@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Image } from '@/components/ui/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ReadingProgressBar from '@/components/ReadingProgressBar';
 import { useLanguageStore, buildLocalizedPath } from '@/lib/languageStore';
 import { useSEO } from '@/hooks/useSEO';
 
@@ -68,23 +69,10 @@ export default function HomePage() {
   const missionScale = useTransform(missionScroll, [0, 0.5, 1], [0.8, 1, 0.9]);
   const missionOpacity = useTransform(missionScroll, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
 
-  // Smooth progress bar for the whole page
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
-
   return (
     <div className="min-h-screen bg-background text-foreground font-paragraph selection:bg-primary selection:text-background overflow-clip">
       <Header />
-
-      {/* Global Scroll Progress Indicator */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-50"
-        style={{ scaleX }}
-      />
+      <ReadingProgressBar />
 
       {/* --- HERO SECTION (The Overture) --- */}
       <section ref={heroRef} className="relative w-full h-[100vh] flex items-center justify-center overflow-hidden">

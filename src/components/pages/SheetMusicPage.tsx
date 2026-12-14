@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Image } from '@/components/ui/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ReadingProgressBar from '@/components/ReadingProgressBar';
 import { useLanguageStore, buildLocalizedPath } from '@/lib/languageStore';
 import { useSEO } from '@/hooks/useSEO';
 import { BaseCrudService } from '@/integrations';
@@ -69,6 +70,7 @@ export default function SheetMusicPage() {
   return (
     <div className="min-h-screen bg-background text-foreground font-paragraph">
       <Header />
+      <ReadingProgressBar />
       
       <main className="pt-32 pb-32">
         <div className="max-w-[100rem] mx-auto px-8">

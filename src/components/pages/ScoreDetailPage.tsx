@@ -6,6 +6,7 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { ExternalLink, Music } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ReadingProgressBar from '@/components/ReadingProgressBar';
 import { BaseCrudService } from '@/integrations';
 import { SheetMusicCatalog, Songs } from '@/entities';
 import { useLanguageStore } from '@/lib/languageStore';
