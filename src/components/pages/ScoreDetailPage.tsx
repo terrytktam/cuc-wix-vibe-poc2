@@ -97,7 +97,7 @@ export default function ScoreDetailPage() {
                         <span className="text-primary">{language === 'en' ? 'Voicing' : '聲部'}:</span> {score.voicing}
                       </p>
                     )}
-                    {score.series1 && (
+                    {score.series && (
                       <p className="text-lg">
                         <span className="text-primary">{language === 'en' ? 'Series' : '系列'}:</span> {score.series}
                       </p>

@@ -108,13 +108,13 @@ export default function SheetMusicListingPage() {
       const filteredScores = items.filter(score => {
         if (score.isHidden) return false;
         
-        // Handle series1 as tags - check if series1 contains the target series1
+        // Handle series as tags - check if series contains the target series
         // Works with both comma-separated strings and array formats
-        if (!score.series1) return false;
+        if (!score.series) return false;
         
-        const seriesTags = Array.isArray(score.series1) 
-          ? score.series1 
-          : score.series1.split(',').map(s => s.trim());
+        const seriesTags = Array.isArray(score.series) 
+          ? score.series 
+          : score.series.split(',').map(s => s.trim());
         
         return seriesTags.some(tag => 
           tag.toLowerCase() === series?.toLowerCase()
