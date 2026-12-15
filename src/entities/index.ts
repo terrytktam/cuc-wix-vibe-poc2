@@ -545,8 +545,6 @@ export interface SheetMusicCatalog {
   scoreNameZh?: string;
   /** @wixFieldType text */
   voicing?: string;
-  /** @wixFieldType text */
-  series?: string;
   /** @wixFieldType boolean */
   isHidden?: boolean;
   /** @wixFieldType text */
@@ -570,7 +568,7 @@ export interface SheetMusicCatalog {
   /** @wixFieldType text */
   price_en?: string;
   /** @wixFieldType array_string */
-  series1?: any;
+  series?: any;
 }
 
 
