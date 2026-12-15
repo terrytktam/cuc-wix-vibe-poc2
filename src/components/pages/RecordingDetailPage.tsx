@@ -259,7 +259,7 @@ export default function RecordingDetailPage() {
                           title={language === 'en' ? 'Listen on KKBox' : '在 KKBox 上聆聽'}
                         >
                           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M6 2C3.791 2 2 3.791 2 6v12c0 2.209 1.791 4 4 4h12c2.209 0 4-1.791 4-4V6c0-2.209-1.791-4-4-4H6zm2 3h3v10H8V5zm5 0h3v10h-3V5z"/>
+                            <path d="M12 2L21.196 6.5v11L12 22l-9.196-4.5v-11L12 2zm0 2.598L4.804 7.598v9L12 19.402l7.196-3.5v-9L12 4.598zm0 2.402c2.209 0 4 1.791 4 4s-1.791 4-4 4-4-1.791-4-4 1.791-4 4-4zm0 1.5c-1.381 0-2.5 1.119-2.5 2.5s1.119 2.5 2.5 2.5 2.5-1.119 2.5-2.5-1.119-2.5-2.5-2.5zm-1.5 5.5h3v1h-3v-1z"/>
                           </svg>
                         </a>
                       )}
