@@ -223,7 +223,7 @@ export default function RecordingDetailPage() {
                           className="text-foreground hover:text-primary transition-colors duration-300"
                           title={language === 'en' ? 'Listen on Spotify' : '在 Spotify 上聆聽'}
                         >
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                             <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-12.061-1.419-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15.079 10.561 18.72 12.84c.361.21.599.659.301 1.1zm.12-3.36C15.312 8.269 8.407 7.837 5.847 8.934c-.537.242-1.096-.083-1.338-.537-.242-.537.083-1.096.537-1.338 3.282-1.331 10.979-.779 15.468 2.16.414.309.527.918.218 1.331-.309.414-.918.527-1.331.218z"/>
                           </svg>
                         </a>
@@ -236,7 +236,7 @@ export default function RecordingDetailPage() {
                           className="text-foreground hover:text-primary transition-colors duration-300"
                           title={language === 'en' ? 'Listen on Apple Music' : '在 Apple Music 上聆聽'}
                         >
-                          <Music size={20} />
+                          <Music size={24} />
                         </a>
                       )}
                       {recording.youtubeUrl && (
@@ -247,7 +247,7 @@ export default function RecordingDetailPage() {
                           className="text-foreground hover:text-primary transition-colors duration-300"
                           title={language === 'en' ? 'Watch on YouTube' : '在 YouTube 上觀看'}
                         >
-                          <Youtube size={20} />
+                          <Youtube size={24} />
                         </a>
                       )}
                       {recording.kkBoxUrl && (
@@ -258,7 +258,7 @@ export default function RecordingDetailPage() {
                           className="text-foreground hover:text-primary transition-colors duration-300"
                           title={language === 'en' ? 'Listen on KKBox' : '在 KKBox 上聆聽'}
                         >
-                          <Headphones size={20} />
+                          <Headphones size={24} />
                         </a>
                       )}
                     </div>
