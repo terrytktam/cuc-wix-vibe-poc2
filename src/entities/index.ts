@@ -570,7 +570,7 @@ export interface SheetMusicCatalog {
   /** @wixFieldType text */
   price_en?: string;
   /** @wixFieldType array_string */
-  series1?: any;
+  series?: any;
 }
 
 
