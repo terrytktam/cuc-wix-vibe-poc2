@@ -259,7 +259,13 @@ export default function RecordingDetailPage() {
                           className="text-foreground hover:text-primary transition-colors duration-300"
                           title={language === 'en' ? 'Listen on KKBox' : '在 KKBox 上聆聽'}
                         >
-                          <Square-Letter-K size={24} />
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            {/* Hexagon outline */}
+                            <path d="M 12 2 L 21.196 6.5 v 11 L 12 22 l -9.196 -4.5 v -11 Z"/>
+                            {/* K character - bolder */}
+                            <path d="M 8 8 L 8 16" strokeWidth="1.4"/>
+                            <path d="M 15 8 L 8 12 L 15 16" strokeWidth="1.4"/>
+                          </svg>
                         </a>
                       )}
                     </div>
