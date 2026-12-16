@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Image } from '@/components/ui/image';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
-import { ExternalLink, Users, MessageSquare, Disc3, Package, Link as LinkIcon, Music, Youtube, LetterK } from 'lucide-react';
+import { ExternalLink, Users, MessageSquare, Disc3, Package, Link as LinkIcon, Music, Youtube } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
@@ -259,7 +259,9 @@ export default function RecordingDetailPage() {
                           className="text-foreground hover:text-primary transition-colors duration-300"
                           title={language === 'en' ? 'Listen on KKBox' : '在 KKBox 上聆聽'}
                         >
-                          <LetterK size={24} />
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 18 L96 38.8 V81.2 L60 102 L24 81.2 V38.8 Z M60 24.9 L30 42.3 V77.7 L60 95.1 L90 77.7 V42.3 Z M43 44 H49 V56.2 L65.5 44 H75 L54.8 59.2 L75.5 76 H65.8 L49 62.2 V76 H43 Z"/>
+                          </svg>
                         </a>
                       )}
                     </div>
