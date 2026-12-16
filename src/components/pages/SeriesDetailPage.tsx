@@ -90,7 +90,7 @@ export default function SeriesDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Header />
       <ReadingProgressBar />
       <main className="flex-1">
