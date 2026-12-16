@@ -545,8 +545,6 @@ export interface SheetMusicCatalog {
   scoreNameZh?: string;
   /** @wixFieldType text */
   voicing?: string;
-  /** @wixFieldType text */
-  series?: string;
   /** @wixFieldType boolean */
   isHidden?: boolean;
   /** @wixFieldType text */
