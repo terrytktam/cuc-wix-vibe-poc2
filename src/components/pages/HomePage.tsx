@@ -98,7 +98,7 @@ export default function HomePage() {
             className="mb-6"
           >
             <span className="text-primary tracking-[0.3em] text-sm md:text-base uppercase font-light">
-              Est. 1972
+              {language === 'en' ? 'Est. 1972' : '成立於 1972'}
             </span>
           </motion.div>
 
@@ -108,8 +108,17 @@ export default function HomePage() {
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="font-heading text-6xl md:text-8xl lg:text-[9rem] leading-[0.9] tracking-tight mb-8 text-foreground"
           >
-            The Legacy <br />
-            <span className="italic text-primary/90">of Sound</span>
+            {language === 'en' ? (
+              <>
+                The Legacy <br />
+                <span className="italic text-primary/90">of Sound</span>
+              </>
+            ) : (
+              <>
+                聲音的 <br />
+                <span className="italic text-primary/90">遺產</span>
+              </>
+            )}
           </motion.h1>
           
           <motion.p
@@ -118,8 +127,10 @@ export default function HomePage() {
             transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="text-lg md:text-2xl mb-16 max-w-3xl mx-auto leading-relaxed font-light text-foreground/80"
           >
-            Over 50 years of excellence in choral music, presenting high-quality performances
-            for audiences across Hong Kong, China, and Southeast Asia.
+            {language === 'en'
+              ? 'Over 50 years of excellence in choral music, presenting high-quality performances for audiences across Hong Kong, China, and Southeast Asia.'
+              : '超過 50 年的合唱音樂卓越成就，為香港、中國和東南亞的觀眾呈現高質量的演出。'
+            }
           </motion.p>
           
           <motion.div
